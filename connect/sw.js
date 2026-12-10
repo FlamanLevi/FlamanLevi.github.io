@@ -1,4 +1,4 @@
-const CACHE_NAME = 'levi-connect-v4';
+const CACHE_NAME = 'levi-connect-v5';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
