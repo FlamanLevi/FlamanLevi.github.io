@@ -177,13 +177,35 @@
             pointer-events: auto;
         }
 
-        /* Header Toolbar */
+        /* Back-face Header Toolbar */
         .card-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             width: 100%;
             margin-bottom: 14px;
+        }
+
+        /* Front-face Hero Row: [QR] [Portrait] [EN/JP] */
+        .hero-row {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            width: 100%;
+            margin-bottom: 14px;
+        }
+
+        .hero-row .qr-trigger {
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .hero-row .lang-toggle {
+            position: absolute;
+            top: 0;
+            right: 0;
         }
 
         .icon-btn {
@@ -206,23 +228,9 @@
         }
 
         .lang-toggle {
-            background: rgba(255, 255, 255, 0.09);
-            border: 1px solid var(--glass-border);
-            color: var(--text-color);
-            padding: 7px 14px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 13.5px;
-            font-weight: 500;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            transition: background-color 0.25s, transform 0.25s;
-        }
-
-        .lang-toggle:hover {
-            background: rgba(255, 255, 255, 0.18);
-            transform: scale(1.04);
+            font-size: 12.5px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
         }
 
         /* Focus accessibility */
@@ -236,7 +244,7 @@
             background-color: transparent;
             width: 136px;
             height: 180px;
-            margin: 0 auto 14px auto;
+            margin: 0 auto;
             perspective: 1000px;
             cursor: pointer;
             border-radius: 20px;
@@ -656,8 +664,8 @@
 
             <!-- FRONT SIDE: Profile & Links -->
             <section class="main-front" aria-label="Digital Business Card">
-                <div class="card-header">
-                    <button class="icon-btn" id="show-qr-btn" type="button"
+                <div class="hero-row">
+                    <button class="icon-btn qr-trigger" id="show-qr-btn" type="button"
                             aria-label="QRコードを表示" data-aria-en="Show QR Code" data-aria-ja="QRコードを表示"
                             title="QR Code">
                         <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -667,48 +675,45 @@
                             <path d="M14 14h3v3h-3zM19 14h2v2h-2zM14 19h2v2h-2zM18 18h3v3h-3z"/>
                         </svg>
                     </button>
-                    <button class="lang-toggle" id="lang-btn" type="button" aria-label="Switch language">
-                        <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <circle cx="12" cy="12" r="10"/>
-                            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-                        </svg>
-                        <span id="lang-text">English</span>
-                    </button>
-                </div>
 
-                <!-- Interactive 3D Flip Portrait (Tap or press Enter/Space) -->
-                <div class="flip-card" id="photo-flip" role="button" tabindex="0" aria-pressed="false"
-                     aria-label="写真を切り替え" data-aria-en="Flip photo" data-aria-ja="写真を切り替え">
-                    <div class="flip-card-inner">
-                        <div class="flip-card-front">
-                            <picture>
-                                <source srcset="suit.webp" type="image/webp">
-                                <img src="suit.jpg" alt="Levi Flaman in a suit" width="600" height="825" decoding="async">
-                            </picture>
-                            <div class="flip-hint" aria-hidden="true">
-                                <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
-                                    <path d="M3 3v5h5"/>
-                                    <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
-                                    <path d="M16 16h5v5"/>
-                                </svg>
+                    <!-- Interactive 3D Flip Portrait (Tap or press Enter/Space) -->
+                    <div class="flip-card" id="photo-flip" role="button" tabindex="0" aria-pressed="false"
+                         aria-label="写真を切り替え" data-aria-en="Flip photo" data-aria-ja="写真を切り替え">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <picture>
+                                    <source srcset="suit.webp" type="image/webp">
+                                    <img src="suit.jpg" alt="Levi Flaman in a suit" width="600" height="825" decoding="async">
+                                </picture>
+                                <div class="flip-hint" aria-hidden="true">
+                                    <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                                        <path d="M3 3v5h5"/>
+                                        <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+                                        <path d="M16 16h5v5"/>
+                                    </svg>
+                                </div>
                             </div>
-                        </div>
-                        <div class="flip-card-back">
-                            <picture>
-                                <source srcset="shirt.webp" type="image/webp">
-                                <img src="shirt.jpg" alt="Levi Flaman casual portrait" width="600" height="825" decoding="async" loading="lazy">
-                            </picture>
-                            <div class="flip-hint" aria-hidden="true">
-                                <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
-                                    <path d="M3 3v5h5"/>
-                                    <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
-                                    <path d="M16 16h5v5"/>
-                                </svg>
+                            <div class="flip-card-back">
+                                <picture>
+                                    <source srcset="shirt.webp" type="image/webp">
+                                    <img src="shirt.jpg" alt="Levi Flaman casual portrait" width="600" height="825" decoding="async" loading="lazy">
+                                </picture>
+                                <div class="flip-hint" aria-hidden="true">
+                                    <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                                        <path d="M3 3v5h5"/>
+                                        <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+                                        <path d="M16 16h5v5"/>
+                                    </svg>
+                                </div>
                             </div>
                         </div>
                     </div>
+
+                    <button class="icon-btn lang-toggle" id="lang-btn" type="button" aria-label="Switch to English" title="Switch language">
+                        <span id="lang-text">EN</span>
+                    </button>
                 </div>
 
                 <!-- Bilingual Name & Location -->
@@ -888,7 +893,9 @@
             currentLang = lang;
             document.documentElement.lang = lang;
             document.title = lang === 'ja' ? 'フラマン リヴァイ | Connect' : 'Levi Flaman | Connect';
-            langText.textContent = lang === 'ja' ? 'English' : '日本語';
+            langText.textContent = lang === 'ja' ? 'EN' : 'JP';
+            langBtn.setAttribute('aria-label', lang === 'ja' ? 'Switch to English' : '日本語に切り替え');
+            langBtn.setAttribute('title', lang === 'ja' ? 'Switch to English' : '日本語に切り替え');
 
             translatableElements.forEach((el) => {
                 const text = el.getAttribute(`data-${lang}`);
