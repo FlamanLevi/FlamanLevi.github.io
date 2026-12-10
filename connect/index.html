@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO & Social Link Preview Meta Tags -->
+    <title>Levi Flaman | Connect</title>
+    <meta name="description" content="Educator | Business Analyst | Founder | Operations Specialist — Greater Tokyo / Yokohama">
+    <link rel="canonical" href="https://flamanlevi.github.io/connect/">
+
+    <meta property="og:title" content="Levi Flaman | フラマン リヴァイ">
+    <meta property="og:description" content="Educator | Business Analyst | Founder | Operations Specialist — Greater Tokyo / Yokohama">
+    <meta property="og:url" content="https://flamanlevi.github.io/connect/">
+    <meta property="og:image" content="https://flamanlevi.github.io/connect/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:type" content="profile">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Levi Flaman | フラマン リヴァイ">
+    <meta name="twitter:description" content="Educator | Business Analyst | Founder | Operations Specialist — Greater Tokyo / Yokohama">
+    <meta name="twitter:image" content="https://flamanlevi.github.io/connect/og-image.jpg">
+
+    <!-- Icons & PWA Home Screen Integration -->
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Levi Connect">
+
+    <!-- Bilingual Web Fonts (Outfit + Noto Sans JP) with graceful offline system fallback -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Local QRCode.js bundle (works 100% offline via Service Worker) -->
+    <script src="qrcode.min.js" defer></script>
+
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --glass-bg: rgba(255, 255, 255, 0.055);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --accent-primary: #3b82f6;
+            --accent-secondary: #8b5cf6;
+            --font-sans: 'Outfit', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--font-sans);
+        }
+
+        html, body {
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Animated ambient glow blobs */
+        .blob {
+            position: fixed;
+            filter: blur(84px);
+            z-index: -1;
+            opacity: 0.55;
+            pointer-events: none;
+            animation: float 11s infinite ease-in-out alternate;
+        }
+        .blob-1 {
+            top: -12%;
+            left: -12%;
+            width: 400px;
+            height: 400px;
+            background: var(--accent-primary);
+            border-radius: 50%;
+        }
+        .blob-2 {
+            bottom: -12%;
+            right: -12%;
+            width: 480px;
+            height: 480px;
+            background: var(--accent-secondary);
+            border-radius: 50%;
+            animation-delay: -5.5s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(28px, 44px) scale(1.08); }
+        }
+
+        /* Entrance animation placed on outer wrapper so it never conflicts with 3D flip */
+        .perspective-wrapper {
+            perspective: 2000px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            z-index: 1;
+            animation: slideUp 0.7s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            transform-style: preserve-3d;
+            transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .container.show-qr {
+            transform: rotateY(180deg);
+        }
+
+        /* Glassmorphism Card Faces */
+        .main-front, .main-back {
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            border-radius: 26px;
+            padding: 22px 20px 24px;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            width: 100%;
+        }
+
+        .main-front {
+            position: relative;
+            z-index: 2;
+        }
+
+        .main-back {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            transform: rotateY(180deg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Prevent iOS Safari ghost taps on the hidden face */
+        .container.show-qr .main-front {
+            pointer-events: none;
+        }
+        .container.show-qr .main-back {
+            pointer-events: auto;
+        }
+
+        /* Header Toolbar */
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            margin-bottom: 14px;
+        }
+
+        .icon-btn {
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid var(--glass-border);
+            color: var(--text-color);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.25s, transform 0.25s, border-color 0.25s;
+        }
+
+        .icon-btn:hover {
+            background: rgba(255, 255, 255, 0.18);
+            transform: scale(1.06);
+        }
+
+        .lang-toggle {
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid var(--glass-border);
+            color: var(--text-color);
+            padding: 7px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13.5px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background-color 0.25s, transform 0.25s;
+        }
+
+        .lang-toggle:hover {
+            background: rgba(255, 255, 255, 0.18);
+            transform: scale(1.04);
+        }
+
+        /* Focus accessibility */
+        button:focus-visible, a:focus-visible, .flip-card:focus-visible {
+            outline: 2px solid #60a5fa;
+            outline-offset: 2px;
+        }
+
+        /* 3D Flip Card Portrait */
+        .flip-card {
+            background-color: transparent;
+            width: 136px;
+            height: 180px;
+            margin: 0 auto 14px auto;
+            perspective: 1000px;
+            cursor: pointer;
+            border-radius: 20px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+            transform-style: preserve-3d;
+            box-shadow: 0 12px 28px rgba(59, 130, 246, 0.28);
+            border-radius: 20px;
+        }
+
+        @media (hover: hover) {
+            .flip-card:hover .flip-card-inner {
+                box-shadow: 0 14px 32px rgba(99, 102, 241, 0.42);
+            }
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.22);
+            overflow: hidden;
+            background-color: #1e293b;
+        }
+
+        .flip-card-front picture, .flip-card-back picture,
+        .flip-card-front img, .flip-card-back img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            object-position: 50% 15%;
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        .flip-hint {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            color: rgba(255, 255, 255, 0.92);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+            animation: pulse-hint 2.4s infinite;
+        }
+
+        @keyframes pulse-hint {
+            0%, 100% { opacity: 0.72; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.08); }
+        }
+
+        /* Identity Block */
+        h1 {
+            font-size: 25px;
+            font-weight: 600;
+            line-height: 1.25;
+            letter-spacing: 0.3px;
+            margin-bottom: 2px;
+        }
+
+        .sub-name {
+            font-size: 13.5px;
+            color: #cbd5e1;
+            font-weight: 400;
+            letter-spacing: 0.4px;
+            margin-bottom: 10px;
+        }
+
+        .location-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 11px;
+            border-radius: 999px;
+            background: rgba(59, 130, 246, 0.14);
+            border: 1px solid rgba(96, 165, 250, 0.28);
+            color: #bfdbfe;
+            font-size: 12px;
+            font-weight: 400;
+            margin-bottom: 12px;
+        }
+
+        p.bio {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.55;
+            margin-bottom: 18px;
+            font-weight: 300;
+        }
+
+        /* Primary CTA: Save Contact */
+        .save-contact-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 13px 16px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(147, 197, 253, 0.35);
+            border-radius: 16px;
+            background: linear-gradient(135deg, #2563eb 0%, #6366f1 100%);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+            cursor: pointer;
+            box-shadow: 0 8px 22px rgba(37, 99, 235, 0.32);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+        }
+
+        .save-contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(37, 99, 235, 0.44);
+            filter: brightness(1.06);
+        }
+
+        .save-contact-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Social & Contact Links */
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .link-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 11px;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-color);
+            text-decoration: none;
+            padding: 12px 14px;
+            border-radius: 15px;
+            border: 1px solid var(--glass-border);
+            font-size: 15px;
+            font-weight: 400;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.09), transparent);
+            transition: left 0.45s ease;
+        }
+
+        .link-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+        }
+
+        .link-btn:hover::before {
+            left: 100%;
+        }
+
+        /* Brand hover accents */
+        .link-btn.line:hover { border-color: #00B900; color: #22c55e; }
+        .link-btn.linkedin:hover { border-color: #0A66C2; color: #60a5fa; }
+        .link-btn.instagram:hover { border-color: #E1306C; color: #f472b6; }
+
+        /* Split Email Row (mailto + instant tap-to-copy) */
+        .email-row {
+            display: flex;
+            align-items: stretch;
+            border-radius: 15px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+            transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+        }
+
+        .email-row:hover {
+            border-color: rgba(147, 197, 253, 0.55);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+        }
+
+        .email-main {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 12px 10px 12px 14px;
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 14.5px;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .email-main:hover {
+            background: rgba(255, 255, 255, 0.06);
+            color: #93c5fd;
+        }
+
+        .email-address {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .copy-email-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 0 13px;
+            background: rgba(255, 255, 255, 0.04);
+            border: none;
+            border-left: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 12.5px;
+            font-weight: 500;
+            white-space: nowrap;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .copy-email-btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--text-color);
+        }
+
+        .copy-email-btn.copied {
+            color: #4ade80;
+            background: rgba(34, 197, 94, 0.14);
+        }
+
+        /* Share Button */
+        .share-btn {
+            margin-top: 18px;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 13.5px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 6px 14px;
+            border-radius: 10px;
+            transition: color 0.25s, background-color 0.25s;
+        }
+
+        .share-btn:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        /* Back Face: QR Code */
+        .qr-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            gap: 14px;
+            padding-bottom: 12px;
+        }
+
+        .qr-heading {
+            font-size: 22px;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+        }
+
+        .qr-subtitle {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin-top: -8px;
+        }
+
+        .qr-code {
+            width: 236px;
+            height: 236px;
+            background: #ffffff;
+            padding: 16px;
+            border-radius: 18px;
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.32);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .qr-code img, .qr-code canvas {
+            width: 100% !important;
+            height: 100% !important;
+            display: block;
+            image-rendering: crisp-edges;
+            image-rendering: pixelated;
+        }
+
+        .qr-url-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid var(--glass-border);
+            color: #e2e8f0;
+            font-size: 13.5px;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+        }
+
+        .qr-copy-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 10px 18px;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.09);
+            color: var(--text-color);
+            font-size: 13.5px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.25s, transform 0.2s, border-color 0.25s, color 0.25s;
+        }
+
+        .qr-copy-btn:hover {
+            background: rgba(255, 255, 255, 0.16);
+            transform: translateY(-1px);
+        }
+
+        .qr-copy-btn.copied {
+            border-color: rgba(74, 222, 128, 0.5);
+            color: #4ade80;
+            background: rgba(34, 197, 94, 0.14);
+        }
+
+        /* Icon sizing helper */
+        .svg-icon {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+        .svg-icon-sm {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+        }
+
+        /* Respect reduced motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+            .blob, .flip-hint, .perspective-wrapper {
+                animation: none !important;
+            }
+            .container, .flip-card-inner, .link-btn, .save-contact-btn, .email-row {
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="blob blob-1" aria-hidden="true"></div>
+    <div class="blob blob-2" aria-hidden="true"></div>
+
+    <main class="perspective-wrapper">
+        <div class="container" id="main-card">
+
+            <!-- FRONT SIDE: Profile & Links -->
+            <section class="main-front" aria-label="Digital Business Card">
+                <div class="card-header">
+                    <button class="icon-btn" id="show-qr-btn" type="button"
+                            aria-label="QRコードを表示" data-aria-en="Show QR Code" data-aria-ja="QRコードを表示"
+                            title="QR Code">
+                        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="3" width="7" height="7" rx="1"/>
+                            <rect x="14" y="3" width="7" height="7" rx="1"/>
+                            <rect x="3" y="14" width="7" height="7" rx="1"/>
+                            <path d="M14 14h3v3h-3zM19 14h2v2h-2zM14 19h2v2h-2zM18 18h3v3h-3z"/>
+                        </svg>
+                    </button>
+                    <button class="lang-toggle" id="lang-btn" type="button" aria-label="Switch language">
+                        <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                        </svg>
+                        <span id="lang-text">English</span>
+                    </button>
+                </div>
+
+                <!-- Interactive 3D Flip Portrait (Tap or press Enter/Space) -->
+                <div class="flip-card" id="photo-flip" role="button" tabindex="0" aria-pressed="false"
+                     aria-label="写真を切り替え" data-aria-en="Flip photo" data-aria-ja="写真を切り替え">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <picture>
+                                <source srcset="suit.webp" type="image/webp">
+                                <img src="suit.jpg" alt="Levi Flaman in a suit" width="600" height="825" decoding="async">
+                            </picture>
+                            <div class="flip-hint" aria-hidden="true">
+                                <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                                    <path d="M3 3v5h5"/>
+                                    <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+                                    <path d="M16 16h5v5"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <picture>
+                                <source srcset="shirt.webp" type="image/webp">
+                                <img src="shirt.jpg" alt="Levi Flaman casual portrait" width="600" height="825" decoding="async" loading="lazy">
+                            </picture>
+                            <div class="flip-hint" aria-hidden="true">
+                                <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                                    <path d="M3 3v5h5"/>
+                                    <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+                                    <path d="M16 16h5v5"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bilingual Name & Location -->
+                <h1><span class="lang-switch" data-en="Levi Flaman" data-ja="フラマン リヴァイ">フラマン リヴァイ</span></h1>
+                <p class="sub-name"><span class="lang-switch" data-en="フラマン リヴァイ" data-ja="Levi Flaman">Levi Flaman</span></p>
+
+                <div class="location-pill">
+                    <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    <span class="lang-switch" data-en="Greater Tokyo / Yokohama" data-ja="東京・横浜エリア">東京・横浜エリア</span>
+                </div>
+
+                <p class="bio">
+                    <span class="lang-switch" data-en="Educator | Business Analyst" data-ja="教育者 | ビジネスアナリスト">教育者 | ビジネスアナリスト</span><br>
+                    <span class="lang-switch" data-en="Founder | Operations Specialist" data-ja="起業家 | オペレーション・スペシャリスト">起業家 | オペレーション・スペシャリスト</span>
+                </p>
+
+                <!-- Primary Action: Download vCard -->
+                <button class="save-contact-btn" id="save-contact-btn" type="button">
+                    <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <line x1="19" y1="8" x2="19" y2="14"/>
+                        <line x1="22" y1="11" x2="16" y2="11"/>
+                    </svg>
+                    <span class="lang-switch" id="save-contact-label" data-en="Save Contact" data-ja="連絡先を保存">連絡先を保存</span>
+                </button>
+
+                <!-- Social & Contact Links -->
+                <div class="links">
+                    <a href="https://line.me/ti/p/aJSNO_APdn" class="link-btn line" target="_blank" rel="noopener noreferrer">
+                        <svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
+                        </svg>
+                        LINE
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/leviflaman/" class="link-btn linkedin" target="_blank" rel="noopener noreferrer">
+                        <svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                        </svg>
+                        LinkedIn
+                    </a>
+
+                    <a href="https://www.instagram.com/leviflaman/" class="link-btn instagram" target="_blank" rel="noopener noreferrer">
+                        <svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                        Instagram
+                    </a>
+
+                    <!-- Email with direct mailto + one-tap copy -->
+                    <div class="email-row">
+                        <a href="mailto:flaman.levi@gmail.com" class="email-main">
+                            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                            </svg>
+                            <span class="email-address">flaman.levi@gmail.com</span>
+                        </a>
+                        <button class="copy-email-btn" id="copy-email-btn" type="button"
+                                aria-label="メールアドレスをコピー" data-aria-en="Copy email address" data-aria-ja="メールアドレスをコピー">
+                            <svg class="svg-icon-sm" id="copy-email-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="9" y="9" width="13" height="13" rx="2"/>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                            </svg>
+                            <span class="lang-switch" id="copy-email-label" data-en="Copy" data-ja="コピー">コピー</span>
+                        </button>
+                    </div>
+                </div>
+
+                <button class="share-btn" id="share-btn" type="button">
+                    <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="18" cy="5" r="3"/>
+                        <circle cx="6" cy="12" r="3"/>
+                        <circle cx="18" cy="19" r="3"/>
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                    </svg>
+                    <span class="lang-switch" id="share-label" data-en="Share Profile" data-ja="プロフィールを共有">プロフィールを共有</span>
+                </button>
+            </section>
+
+            <!-- BACK SIDE: Scannable QR Code -->
+            <section class="main-back" aria-label="QR Code">
+                <div class="card-header">
+                    <button class="icon-btn" id="hide-qr-btn" type="button"
+                            aria-label="プロフィールに戻る" data-aria-en="Back to Profile" data-aria-ja="プロフィールに戻る"
+                            title="Back">
+                        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="19" y1="12" x2="5" y2="12"/>
+                            <polyline points="12 19 5 12 12 5"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="qr-content">
+                    <h2 class="qr-heading">
+                        <span class="lang-switch" data-en="Let's Connect!" data-ja="ぜひ繋がりましょう！">ぜひ繋がりましょう！</span>
+                    </h2>
+                    <p class="qr-subtitle">
+                        <span class="lang-switch" data-en="Scan with your phone camera" data-ja="カメラで読み取ってください">カメラで読み取ってください</span>
+                    </p>
+
+                    <div id="qrcode" class="qr-code" role="img" aria-label="QR code for flamanlevi.github.io/connect"></div>
+
+                    <div class="qr-url-pill" id="qr-url-text">flamanlevi.github.io/connect</div>
+
+                    <button class="qr-copy-btn" id="qr-copy-btn" type="button">
+                        <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="9" y="9" width="13" height="13" rx="2"/>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                        </svg>
+                        <span class="lang-switch" id="qr-copy-label" data-en="Copy Link" data-ja="リンクをコピー">リンクをコピー</span>
+                    </button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        const CANONICAL_URL = 'https://flamanlevi.github.io/connect/';
+        const DISPLAY_URL = 'flamanlevi.github.io/connect';
+        const EMAIL_ADDRESS = 'flaman.levi@gmail.com';
+
+        // Determine canonical share/QR URL (falls back to CANONICAL_URL when previewing locally)
+        function getCardUrl() {
+            if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+                return window.location.origin + window.location.pathname;
+            }
+            return CANONICAL_URL;
+        }
+
+        // Clipboard helper with fallback for older mobile browsers
+        async function copyText(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(text);
+                return true;
+            }
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            const ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            return ok;
+        }
+
+        // Language state: ?lang= param -> saved preference -> browser language
+        const langBtn = document.getElementById('lang-btn');
+        const langText = document.getElementById('lang-text');
+        const translatableElements = document.querySelectorAll('.lang-switch');
+        const ariaElements = document.querySelectorAll('[data-aria-en]');
+
+        function detectInitialLang() {
+            const params = new URLSearchParams(window.location.search);
+            const paramLang = (params.get('lang') || '').toLowerCase();
+            if (paramLang === 'en' || paramLang === 'ja') return paramLang;
+
+            try {
+                const saved = localStorage.getItem('levi_connect_lang');
+                if (saved === 'en' || saved === 'ja') return saved;
+            } catch (_) {}
+
+            const navLang = (navigator.language || 'ja').toLowerCase();
+            return navLang.startsWith('ja') ? 'ja' : 'en';
+        }
+
+        let currentLang = detectInitialLang();
+
+        function applyLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            document.title = lang === 'ja' ? 'フラマン リヴァイ | Connect' : 'Levi Flaman | Connect';
+            langText.textContent = lang === 'ja' ? 'English' : '日本語';
+
+            translatableElements.forEach((el) => {
+                const text = el.getAttribute(`data-${lang}`);
+                if (text !== null) el.textContent = text;
+            });
+
+            ariaElements.forEach((el) => {
+                const label = el.getAttribute(`data-aria-${lang}`);
+                if (label !== null) el.setAttribute('aria-label', label);
+            });
+        }
+
+        applyLanguage(currentLang);
+
+        langBtn.addEventListener('click', () => {
+            const nextLang = currentLang === 'ja' ? 'en' : 'ja';
+            try {
+                localStorage.setItem('levi_connect_lang', nextLang);
+            } catch (_) {}
+            applyLanguage(nextLang);
+        });
+
+        // 3D Photo Flip (click/tap + keyboard)
+        const photoFlip = document.getElementById('photo-flip');
+        function togglePhotoFlip() {
+            const isFlipped = photoFlip.classList.toggle('flipped');
+            photoFlip.setAttribute('aria-pressed', String(isFlipped));
+        }
+        photoFlip.addEventListener('click', togglePhotoFlip);
+        photoFlip.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                togglePhotoFlip();
+            }
+        });
+
+        // Main Card QR Flip
+        const mainCard = document.getElementById('main-card');
+        const showQrBtn = document.getElementById('show-qr-btn');
+        const hideQrBtn = document.getElementById('hide-qr-btn');
+
+        showQrBtn.addEventListener('click', () => {
+            mainCard.classList.add('show-qr');
+        });
+        hideQrBtn.addEventListener('click', () => {
+            mainCard.classList.remove('show-qr');
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mainCard.classList.contains('show-qr')) {
+                mainCard.classList.remove('show-qr');
+            }
+        });
+
+        // Save Contact (.vcf vCard 3.0 with Japanese katakana phonetic fields)
+        const saveContactBtn = document.getElementById('save-contact-btn');
+        const saveContactLabel = document.getElementById('save-contact-label');
+        let saveResetTimer = null;
+
+        saveContactBtn.addEventListener('click', () => {
+            const vcardLines = [
+                'BEGIN:VCARD',
+                'VERSION:3.0',
+                'N:Flaman;Levi;;;',
+                'FN:Levi Flaman',
+                'X-PHONETIC-FIRST-NAME:リヴァイ',
+                'X-PHONETIC-LAST-NAME:フラマン',
+                'SORT-STRING:フラマン リヴァイ',
+                'TITLE:Educator | Business Analyst | Founder | Operations Specialist',
+                `EMAIL;TYPE=INTERNET,PREF:${EMAIL_ADDRESS}`,
+                'ADR;TYPE=WORK:;;;Yokohama;Kanagawa;;Japan',
+                `URL;TYPE=Digital Card:${CANONICAL_URL}`,
+                'URL;TYPE=LinkedIn:https://www.linkedin.com/in/leviflaman/',
+                'URL;TYPE=LINE:https://line.me/ti/p/aJSNO_APdn',
+                'X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/leviflaman/',
+                'X-SOCIALPROFILE;TYPE=instagram:https://www.instagram.com/leviflaman/',
+                'NOTE:Educator | Business Analyst | Founder | Operations Specialist (Greater Tokyo / Yokohama)',
+                'END:VCARD'
+            ];
+
+            const blob = new Blob([vcardLines.join('\r\n') + '\r\n'], {
+                type: 'text/vcard;charset=utf-8'
+            });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Levi_Flaman.vcf';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+            clearTimeout(saveResetTimer);
+            saveContactLabel.textContent = currentLang === 'en' ? 'Contact Saved!' : '保存しました！';
+            saveResetTimer = setTimeout(() => {
+                saveContactLabel.textContent = saveContactLabel.getAttribute(`data-${currentLang}`);
+            }, 2200);
+        });
+
+        // Copy Email Button
+        const copyEmailBtn = document.getElementById('copy-email-btn');
+        const copyEmailLabel = document.getElementById('copy-email-label');
+        let emailResetTimer = null;
+
+        copyEmailBtn.addEventListener('click', async () => {
+            try {
+                await copyText(EMAIL_ADDRESS);
+                clearTimeout(emailResetTimer);
+                copyEmailBtn.classList.add('copied');
+                copyEmailLabel.textContent = currentLang === 'en' ? 'Copied!' : 'コピー済';
+                emailResetTimer = setTimeout(() => {
+                    copyEmailBtn.classList.remove('copied');
+                    copyEmailLabel.textContent = copyEmailLabel.getAttribute(`data-${currentLang}`);
+                }, 2000);
+            } catch (err) {
+                console.error('Copy email failed:', err);
+            }
+        });
+
+        // Share Profile Button (with race-condition-free label restore)
+        const shareBtn = document.getElementById('share-btn');
+        const shareLabel = document.getElementById('share-label');
+        let shareResetTimer = null;
+
+        shareBtn.addEventListener('click', async () => {
+            const shareUrl = getCardUrl();
+            try {
+                if (navigator.share) {
+                    await navigator.share({
+                        title: currentLang === 'ja' ? 'フラマン リヴァイ | Connect' : 'Levi Flaman | Connect',
+                        url: shareUrl
+                    });
+                } else {
+                    await copyText(shareUrl);
+                    clearTimeout(shareResetTimer);
+                    shareLabel.textContent = currentLang === 'en' ? 'Link Copied!' : 'リンクをコピーしました！';
+                    shareResetTimer = setTimeout(() => {
+                        shareLabel.textContent = shareLabel.getAttribute(`data-${currentLang}`);
+                    }, 2000);
+                }
+            } catch (err) {
+                if (err && err.name !== 'AbortError') {
+                    console.error('Share failed:', err);
+                }
+            }
+        });
+
+        // QR Back-Face Copy Link Button
+        const qrCopyBtn = document.getElementById('qr-copy-btn');
+        const qrCopyLabel = document.getElementById('qr-copy-label');
+        let qrCopyResetTimer = null;
+
+        qrCopyBtn.addEventListener('click', async () => {
+            try {
+                await copyText(getCardUrl());
+                clearTimeout(qrCopyResetTimer);
+                qrCopyBtn.classList.add('copied');
+                qrCopyLabel.textContent = currentLang === 'en' ? 'Link Copied!' : 'コピーしました！';
+                qrCopyResetTimer = setTimeout(() => {
+                    qrCopyBtn.classList.remove('copied');
+                    qrCopyLabel.textContent = qrCopyLabel.getAttribute(`data-${currentLang}`);
+                }, 2000);
+            } catch (err) {
+                console.error('Copy link failed:', err);
+            }
+        });
+
+        // Generate crisp offline QR code (CorrectLevel.M = cleaner, easier-to-scan modules)
+        window.addEventListener('DOMContentLoaded', () => {
+            const qrUrl = getCardUrl();
+            const qrUrlEl = document.getElementById('qr-url-text');
+            if (qrUrlEl) {
+                qrUrlEl.textContent = qrUrl === CANONICAL_URL
+                    ? DISPLAY_URL
+                    : qrUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
+            }
+
+            const qrContainer = document.getElementById('qrcode');
+            if (window.QRCode && qrContainer) {
+                new QRCode(qrContainer, {
+                    text: qrUrl,
+                    width: 240,
+                    height: 240,
+                    colorDark: '#0f172a',
+                    colorLight: '#ffffff',
+                    correctLevel: QRCode.CorrectLevel.M
+                });
+            }
+
+            // Register Service Worker for 100% offline home-screen usage
+            if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+                navigator.serviceWorker.register('./sw.js').catch((err) => {
+                    console.warn('Service worker registration skipped:', err);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
